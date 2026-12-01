@@ -32,6 +32,4 @@ public class Drivetrain extends SubsystemBase {
         leftMotor.set(speeds.left);
         rightMotor.set(speeds.right);
     }
-
-
 }

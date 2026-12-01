@@ -24,9 +24,6 @@ public class Robot extends TimedRobot {
 
   @Override
   public void robotPeriodic() {
-    // take input from joystick
-    // convert to left and right
-    // set the motors (talon)
     drivetrain.driveArcade(-xboxController.getLeftY(), -xboxController.getRightX());
     CommandScheduler.getInstance().run();
   }
