@@ -18,7 +18,8 @@ public class Drivetrain extends SubsystemBase {
     public Drivetrain() {
         SparkMaxConfig config = new SparkMaxConfig();
 
-        config.idleMode(IdleMode.kCoast);
+        config.idleMode(IdleMode.kBrake);
+        config.secondaryCurrentLimit(20);
 
         rightMotor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 

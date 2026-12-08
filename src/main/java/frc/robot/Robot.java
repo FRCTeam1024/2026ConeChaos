@@ -4,6 +4,7 @@
 
 package frc.robot;
 
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -24,7 +25,7 @@ public class Robot extends TimedRobot {
 
   @Override
   public void robotPeriodic() {
-    drivetrain.driveCurvature(-xboxController.getLeftY(), -xboxController.getRightX(), xboxController.getRightBumperButton());
+    drivetrain.driveCurvature(0.5 * -xboxController.getLeftY(), 0.75 * MathUtil.copyDirectionPow(-xboxController.getRightX(), 2), xboxController.getRightBumperButton());
     CommandScheduler.getInstance().run();
   }
 
