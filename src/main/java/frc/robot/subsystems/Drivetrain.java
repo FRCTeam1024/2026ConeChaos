@@ -18,7 +18,7 @@ public class Drivetrain extends SubsystemBase {
     public Drivetrain() {
         SparkMaxConfig config = new SparkMaxConfig();
 
-        config.idleMode(IdleMode.kBrake);
+        config.idleMode(IdleMode.kCoast);
 
         rightMotor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
@@ -29,7 +29,20 @@ public class Drivetrain extends SubsystemBase {
 
     public void driveArcade(double x, double z) {
         WheelSpeeds speeds = DifferentialDrive.arcadeDriveIK(x, z, false);
-        leftMotor.set(speeds.left);
-        rightMotor.set(speeds.right);
+        setLeftRight(speeds);
+    }
+
+    public void driveCurvature(double x, double z, boolean turnInPlace) {
+        var speeds = DifferentialDrive.curvatureDriveIK(x, z, turnInPlace);
+        setLeftRight(speeds);
+    }
+
+    public void setLeftRight(WheelSpeeds speeds) {
+        setLeftRight(speeds.left, speeds.right);
+    }
+
+    public void setLeftRight(double left, double right) {
+        leftMotor.set(left);
+        rightMotor.set(right);
     }
 }

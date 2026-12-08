@@ -24,7 +24,7 @@ public class Robot extends TimedRobot {
 
   @Override
   public void robotPeriodic() {
-    drivetrain.driveArcade(-xboxController.getLeftY(), -xboxController.getRightX());
+    drivetrain.driveCurvature(-xboxController.getLeftY(), -xboxController.getRightX(), xboxController.getRightBumperButton());
     CommandScheduler.getInstance().run();
   }
 
