@@ -9,6 +9,7 @@ import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import frc.robot.subsystems.Arm;
 import frc.robot.subsystems.Drivetrain;
 
 public class Robot extends TimedRobot {
@@ -17,26 +18,37 @@ public class Robot extends TimedRobot {
   private final RobotContainer m_robotContainer;
 
   private Drivetrain drivetrain = new Drivetrain();
+  private Arm arm = new Arm();
   private XboxController xboxController = new XboxController(0);
-  
+
   public Robot() {
     m_robotContainer = new RobotContainer();
   }
 
   @Override
   public void robotPeriodic() {
-    drivetrain.driveCurvature(0.5 * -xboxController.getLeftY(), 0.75 * MathUtil.copyDirectionPow(-xboxController.getRightX(), 2), xboxController.getRightBumperButton());
+    drivetrain.driveCurvature(0.5 * -xboxController.getLeftY(),
+        0.75 * MathUtil.copyDirectionPow(-xboxController.getRightX(), 2), xboxController.getRightBumperButton());
     CommandScheduler.getInstance().run();
+    if (xboxController.getAButton()) {
+      arm.setGoal(1);
+    }
+    if (xboxController.getYButton()) {
+      arm.setGoal(4.5);
+    }
   }
 
   @Override
-  public void disabledInit() {}
+  public void disabledInit() {
+  }
 
   @Override
-  public void disabledPeriodic() {}
+  public void disabledPeriodic() {
+  }
 
   @Override
-  public void disabledExit() {}
+  public void disabledExit() {
+  }
 
   @Override
   public void autonomousInit() {
@@ -48,10 +60,12 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void autonomousPeriodic() {}
+  public void autonomousPeriodic() {
+  }
 
   @Override
-  public void autonomousExit() {}
+  public void autonomousExit() {
+  }
 
   @Override
   public void teleopInit() {
@@ -61,10 +75,12 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void teleopPeriodic() {}
+  public void teleopPeriodic() {
+  }
 
   @Override
-  public void teleopExit() {}
+  public void teleopExit() {
+  }
 
   @Override
   public void testInit() {
@@ -72,8 +88,10 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void testPeriodic() {}
+  public void testPeriodic() {
+  }
 
   @Override
-  public void testExit() {}
+  public void testExit() {
+  }
 }
